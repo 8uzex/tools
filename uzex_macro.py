@@ -135,13 +135,13 @@ class App:
         self.v_dz = self.cfg.get("deadzone", 6)
         self.sv = {}
         self.root = tk.Tk()
-        self.root.title("UZEX MACRO - Izen x Nghia")
+        self.root.title("UZEX MACRO - Izen x 3666")
         self.root.geometry("460x700")
         self.root.configure(bg=BG)
         self.root.resizable(False, False)
         self.root.attributes("-topmost", True)
 
-        tk.Label(self.root, text="Izen x Nghia", bg=BG, fg=FG, anchor="w",
+        tk.Label(self.root, text="Izen x 3666", bg=BG, fg=FG, anchor="w",
                  font=("Segoe UI", 11, "bold")).pack(fill="x", padx=24, pady=(14, 0))
         head = tk.Frame(self.root, bg=BG)
         head.pack(fill="x", padx=24)
