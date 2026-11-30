@@ -1,48 +1,27 @@
-name: Build UZEX Macro EXE
+name: Build exe
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-
-permissions:
-  contents: read
 
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install dependencies
-        run: python -m pip install --upgrade pip pyinstaller pynput mss numpy pillow
-      - name: Create UZEX icon
-        shell: pwsh
-        run: |
-          @'
-          from PIL import Image, ImageDraw, ImageFont
-          im = Image.new("RGBA", (256, 256), (12, 12, 12, 255))
-          d = ImageDraw.Draw(im)
-          d.rounded_rectangle((10, 10, 246, 246), radius=42, outline=(240, 240, 240, 255), width=8)
-          try:
-              font = ImageFont.truetype("arialbd.ttf", 66)
-          except OSError:
-              font = ImageFont.load_default()
-          text = "UZEX"
-          box = d.textbbox((0, 0), text, font=font)
-          d.text(((256-(box[2]-box[0]))/2, (256-(box[3]-box[1]))/2-8), text,
-                 fill=(255, 255, 255, 255), font=font)
-          im.save("uzex.ico", format="ICO", sizes=[(256,256),(128,128),(64,64),(32,32),(16,16)])
-          '@ | Set-Content -Encoding utf8 create_icon.py
-          python create_icon.py
-      - name: Build EXE
-        run: pyinstaller --clean --noconfirm --onefile --windowed --name UZEX_Macro --icon uzex.ico uzex_macro.py
-      - name: Upload EXE
+        run: pip install mss numpy pynput pywin32 pyinstaller
+
+      - name: Build exe
+        run: pyinstaller --onefile --noconsole --name UZEX_MACRO roblox_helper.py
+
+      - name: Upload exe
         uses: actions/upload-artifact@v4
         with:
-          name: UZEX_Macro-Windows
-          path: dist/UZEX_Macro.exe
-          if-no-files-found: error
-          retention-days: 30
+          name: UZEX_MACRO
+          path: dist/UZEX_MACRO.exe
